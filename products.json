@@ -1,0 +1,23 @@
+[
+  {
+    "id": "p1",
+    "name": "تيشيرت INCITY",
+    "price": 12.5,
+    "image": "images/tshirt.jpg",
+    "description": "تيشيرت قطن مريح"
+  },
+  {
+    "id": "p2",
+    "name": "بنطال INCITY",
+    "price": 25,
+    "image": "images/pants.jpg",
+    "description": "بنطال أنيق"
+  },
+  {
+    "id": "p3",
+    "name": "حقيبة يد INCITY",
+    "price": 40,
+    "image": "images/bag.jpg",
+    "description": "حقيبة عالية الجودة"
+  }
+]

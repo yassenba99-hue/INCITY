@@ -1,0 +1,46 @@
+<!-- admin.html - صفحة بسيطة لتحرير products.json وتنزيله -->
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>لوحة إدارة بسيطة - INCITY</title>
+  <style>
+    body{font-family:Tahoma, Arial;direction:rtl;padding:16px}
+    textarea{width:100%;height:420px;font-family:monospace}
+    .row{display:flex;gap:8px;margin-top:8px}
+    .btn{padding:8px 12px;background:#2a9d8f;color:white;border-radius:6px;text-decoration:none}
+  </style>
+</head>
+<body>
+  <h1>لوحة إدارة بسيطة - INCITY</h1>
+  <p>يمكنك تعديل بيانات المنتجات هنا ثم تنزيل ملف JSON وتبديله في الموقع.</p>
+  <div>
+    <button id="load" class="btn">تحميل products.json</button>
+    <button id="download" class="btn">تنزيل الملف المعدل</button>
+  </div>
+  <textarea id="editor">Loading...</textarea>
+
+  <script>
+    async function load(){
+      const res = await fetch('products.json');
+      const txt = await res.text();
+      document.getElementById('editor').value = txt;
+    }
+    function download(){
+      const data = document.getElementById('editor').value;
+      const blob = new Blob([data], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'products.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    document.getElementById('load').addEventListener('click', load);
+    document.getElementById('download').addEventListener('click', download);
+    // load on open
+    load().catch(e=>document.getElementById('editor').value = 'خطأ في التحميل');
+  </script>
+</body>
+</html>
